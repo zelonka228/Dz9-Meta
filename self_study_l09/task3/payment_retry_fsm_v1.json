@@ -1,0 +1,36 @@
+{
+  "name": "payment_retry",
+  "namespace": "SelfStudyL09.Task3",
+  "runtimeClass": "GeneratedPaymentRetryRuntime",
+  "testsClass": "GeneratedPaymentRetryTests",
+  "unknownPolicy": "log",
+  "initialState": "Pending",
+  "states": [
+    "Pending",
+    "Processing",
+    "Failed",
+    "RetryScheduled",
+    "Succeeded",
+    "Cancelled"
+  ],
+  "events": [
+    "start",
+    "fail",
+    "schedule_retry",
+    "retry",
+    "succeed",
+    "cancel"
+  ],
+  "transitions": [
+    { "from": "Pending", "event": "start", "to": "Processing" },
+    { "from": "Processing", "event": "fail", "to": "Failed" },
+    { "from": "Failed", "event": "schedule_retry", "to": "RetryScheduled" },
+    { "from": "RetryScheduled", "event": "retry", "to": "Processing" },
+    { "from": "Processing", "event": "succeed", "to": "Succeeded" },
+    { "from": "Pending", "event": "cancel", "to": "Cancelled" }
+  ],
+  "invalidTransitions": [
+    { "from": "Succeeded", "event": "retry" },
+    { "from": "Cancelled", "event": "start" }
+  ]
+}

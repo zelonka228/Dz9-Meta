@@ -1,0 +1,36 @@
+{
+  "name": "warehouse_flow",
+  "namespace": "SelfStudyL09.Task5",
+  "runtimeClass": "GeneratedWarehouseRuntime",
+  "testsClass": "GeneratedWarehouseTests",
+  "unknownPolicy": "throw",
+  "initialState": "Draft",
+  "states": [
+    "Draft",
+    "Reserved",
+    "Picked",
+    "Packed",
+    "Shipped",
+    "Delivered",
+    "Cancelled"
+  ],
+  "events": [
+    "reserve",
+    "pick",
+    "pack",
+    "ship",
+    "deliver",
+    "cancel",
+    "return_to_draft"
+  ],
+  "transitions": [
+    { "from": "Draft", "event": "reserve", "to": "Reserved" },
+    { "from": "Reserved", "event": "pick", "to": "Picked" },
+    { "from": "Picked", "event": "pack", "to": "Packed" },
+    { "from": "Packed", "event": "ship", "to": "Shipped" },
+    { "from": "Shipped", "event": "deliver", "to": "Delivered" },
+    { "from": "Draft", "event": "cancel", "to": "Cancelled" },
+    { "from": "Reserved", "event": "cancel", "to": "Cancelled" },
+    { "from": "Reserved", "event": "return_to_draft", "to": "Draft" }
+  ]
+}

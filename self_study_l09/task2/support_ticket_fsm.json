@@ -1,0 +1,38 @@
+{
+  "name": "support_ticket",
+  "namespace": "SelfStudyL09.Task2",
+  "runtimeClass": "GeneratedSupportRuntime",
+  "testsClass": "GeneratedSupportTests",
+  "unknownPolicy": "ignore",
+  "initialState": "New",
+  "states": [
+    "New",
+    "Open",
+    "WaitingForCustomer",
+    "Escalated",
+    "Resolved",
+    "Closed"
+  ],
+  "events": [
+    "assign",
+    "ask_customer",
+    "customer_replied",
+    "escalate",
+    "resolve",
+    "close"
+  ],
+  "transitions": [
+    { "from": "New", "event": "assign", "to": "Open" },
+    { "from": "Open", "event": "ask_customer", "to": "WaitingForCustomer" },
+    { "from": "WaitingForCustomer", "event": "customer_replied", "to": "Open" },
+    { "from": "Open", "event": "escalate", "to": "Escalated" },
+    { "from": "Escalated", "event": "resolve", "to": "Resolved" },
+    { "from": "Open", "event": "resolve", "to": "Resolved" },
+    { "from": "Resolved", "event": "close", "to": "Closed" }
+  ],
+  "invalidTransitions": [
+    { "from": "New", "event": "close" },
+    { "from": "Closed", "event": "assign" },
+    { "from": "WaitingForCustomer", "event": "resolve" }
+  ]
+}
